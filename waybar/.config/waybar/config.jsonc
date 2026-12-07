@@ -50,11 +50,13 @@
         },
         // Per-output map. Keys for outputs a host doesn't have are ignored, so
         // this stays correct on every machine:
-        //   desktop  : main HDMI-A-1 shows 1-5, secondary DP-1 shows 6-10
+        //   desktop  : main AOC shows 1-5 (DP-2 on DisplayPort, HDMI-A-1 on
+        //              HDMI), secondary DP-1 shows 6-10
         //              (mirrors the hyprland split in ~/.config/hypr/local.conf)
         //   laptop   : single eDP-1 shows all of 1-10
         "persistent-workspaces": {
             "HDMI-A-1": [ 1, 2, 3, 4, 5 ],
+            "DP-2": [ 1, 2, 3, 4, 5 ],
             "DP-1": [ 6, 7, 8, 9, 10 ],
             "eDP-1": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ]
         },

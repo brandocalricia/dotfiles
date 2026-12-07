@@ -140,6 +140,8 @@ on the desktop (harmless — battery-less). To force ppd instead:
 
 ## Laptop vs desktop differences
 - **waybar:** laptop `modules-right` includes `battery`; desktop omits it.
-- **hypr:** monitor (`eDP-1 2880x1920@120 2x` vs desktop `DP-1`+`HDMI-A-1`); file
+- **hypr:** monitor (`eDP-1 2880x1920@120 2x` vs desktop `DP-1` + the AOC, matched
+  by `desc:AOC Q27G3WG8` since 2026-12-06 because its port name changed from
+  `HDMI-A-1` to `DP-2`; waybar `persistent-workspaces` lists both names); file
   manager bind (`nautilus` vs `dolphin`); laptop has the `blueman-applet` exec-once.
 - Per-host files: `local.fedora.*` (laptop) vs `local.brandon-fedora.*` (desktop).
