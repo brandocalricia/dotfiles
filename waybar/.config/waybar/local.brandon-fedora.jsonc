@@ -1,5 +1,14 @@
 {
     // brandon-fedora DESKTOP — no battery (battery-less; a Logitech mouse battery
     // exists in power_supply, so we must NOT let waybar fall back to it).
-    "modules-right": ["custom/caffeine", "custom/dropbox", "network", "pulseaudio", "cpu", "memory", "disk", "tray"]
+    "modules-right": ["custom/caffeine", "custom/dropbox", "network", "custom/sound-output", "pulseaudio", "cpu", "memory", "disk", "tray"],
+    "custom/sound-output": {
+        "exec": "~/.config/waybar/sound-output.py status",
+        "return-type": "json",
+        "interval": 2,
+        "on-click": "~/.config/waybar/sound-output.py toggle",
+        "on-click-right": "~/.local/bin/sound-output",
+        "on-click-middle": "pavucontrol",
+        "tooltip": true
+    }
 }

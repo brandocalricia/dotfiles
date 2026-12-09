@@ -102,7 +102,7 @@ window#waybar {
     color: #e8d9b8;
     font-weight: 600;
 }
-#cpu, #memory, #disk, #network, #pulseaudio, #battery, #custom-dropbox, #custom-caffeine, #tray {
+#cpu, #memory, #disk, #network, #pulseaudio, #custom-sound-output, #battery, #custom-dropbox, #custom-caffeine, #tray {
     padding: 0 8px;
     margin: 6px 3px;
     background: #2a1f1a;
@@ -111,7 +111,7 @@ window#waybar {
     border-radius: 8px;
     transition: all 0.2s ease;
 }
-#cpu:hover, #memory:hover, #disk:hover, #network:hover, #pulseaudio:hover, #battery:hover, #custom-dropbox:hover, #custom-caffeine:hover {
+#cpu:hover, #memory:hover, #disk:hover, #network:hover, #pulseaudio:hover, #custom-sound-output:hover, #battery:hover, #custom-dropbox:hover, #custom-caffeine:hover {
     background: #3d0d0a;
     border: none;
 }
@@ -164,3 +164,8 @@ tooltip {
     padding: 4px;
 }
 
+
+/* Current playback device; click to switch speaker/headset. */
+#custom-sound-output { color: #80cbc4; }
+#custom-sound-output.headset { color: #82aaff; }
+#custom-sound-output.unavailable { color: #f07178; }
