@@ -10,7 +10,7 @@ FOLDER="${HOME}/Dropbox"
 emit() {
     local class="$1"
     local tooltip="$2"
-    python3 -c 'import json,sys; print(json.dumps({"text":sys.argv[1],"class":sys.argv[2],"tooltip":sys.argv[3],"alt":sys.argv[2]}, ensure_ascii=False))' \
+    python3 -c 'import html,json,sys; print(json.dumps({"text":sys.argv[1],"class":sys.argv[2],"tooltip":html.escape(sys.argv[3]),"alt":sys.argv[2]}, ensure_ascii=False))' \
         "$ICON" "$class" "$tooltip"
 }
 
@@ -19,7 +19,7 @@ fail() {
     exit 0
 }
 
-unit=$(systemctl --user is-active dropbox.service 2>/dev/null || echo inactive)
+unit=$(systemctl --user is-active dropbox.service 2>/dev/null || true)
 
 if [[ "$unit" != "active" ]]; then
     case "$unit" in

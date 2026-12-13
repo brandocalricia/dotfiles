@@ -1,14 +1,84 @@
 {
-    // brandon-fedora DESKTOP — no battery (battery-less; a Logitech mouse battery
-    // exists in power_supply, so we must NOT let waybar fall back to it).
-    "modules-right": ["custom/caffeine", "custom/dropbox", "network", "custom/sound-output", "pulseaudio", "cpu", "memory", "disk", "tray"],
-    "custom/sound-output": {
-        "exec": "~/.config/waybar/sound-output.py status",
-        "return-type": "json",
-        "interval": 2,
+    // Desktop only. Avoid the laptop battery module picking up the mouse.
+    "modules-right": [
+        "custom/caffeine", "custom/dropbox", "network#link",
+        "group/sound", "group/resources", "tray"
+    ],
+
+    "group/sound": {
+        "orientation": "horizontal",
+        "modules": ["pulseaudio#device", "pulseaudio#volume"]
+    },
+    // Native Pulse subscriptions follow all mixer changes. Use the keyboard's
+    // wpctl path for both wheels so an existing boost never snaps to a lower limit.
+    "pulseaudio#device": {
+        "format": "{icon}",
+        "format-muted": "{icon}",
+        "format-icons": {
+            "alsa_output.usb-Generic_USB2.0_Device_20170726905923-00.analog-stereo": "Speaker",
+            "alsa_output.usb-Logitech_G_series_G435_Wireless_Gaming_Headset_202105190004-00.analog-stereo": "Headset",
+            "default": "Output"
+        },
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-",
         "on-click": "~/.config/waybar/sound-output.py toggle",
         "on-click-right": "~/.local/bin/sound-output",
-        "on-click-middle": "pavucontrol",
-        "tooltip": true
+        "on-click-middle": "pavucontrol -t 3",
+        "tooltip-format": "<b>{desc}</b>  ·  {volume}%\nClick to switch USB speaker / G435 headset\nRight-click to choose any output\nMiddle-click for the output volume slider\nScroll to set volume"
+    },
+    "pulseaudio#volume": {
+        // Waybar 0.15's Pulse states match at or BELOW the threshold.
+        "states": { "normal": 100 },
+        "format-normal": "Vol {volume}%",
+        "format": "Boost {volume}%",
+        "format-muted": "Muted {volume}%",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-",
+        "on-click": "pavucontrol -t 1",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "~/.config/waybar/sound-output.py level",
+        "tooltip-format": "<b>Output volume  ·  {volume}%</b>\nScroll in 2% steps · Keyboard knob 5%\nClick for per-app volume\nRight-click to enter 0–300%\nMiddle-click to mute or unmute\n\nBoost above 100% can distort loud audio."
+    },
+
+    "group/resources": {
+        "orientation": "horizontal",
+        "modules": ["cpu#usage", "memory#usage", "disk#usage"]
+    },
+    "cpu#usage": {
+        "format": "CPU <b>{usage}%</b>",
+        "interval": 2,
+        "states": { "warning": 85, "critical": 95 },
+        "on-click": "foot -e btop"
+    },
+    "memory#usage": {
+        "format": "RAM <b>{percentage}%</b>",
+        "interval": 2,
+        "states": { "warning": 85, "critical": 95 },
+        "tooltip-format": "RAM  ·  {percentage}% used\n{used:.1f} of {total:.1f} GiB used\n{avail:.1f} GiB available\nSwap  {swapUsed:.1f} of {swapTotal:.1f} GiB\n\nClick to open btop",
+        "on-click": "foot -e btop"
+    },
+    "disk#usage": {
+        "format": "Disk <b>{percentage_used}%</b>",
+        "interval": 30,
+        "path": "/",
+        "states": { "warning": 85, "critical": 95 },
+        "tooltip-format": "Disk  ·  {percentage_used}% used\n{free} free on {path}\n{used} of {total} used\n\nClick to open btop",
+        "on-click": "foot -e btop"
+    },
+
+    "network#link": {
+        "interval": 3,
+        "format-wifi": "Wi-Fi <b>{signalStrength}%</b>",
+        "format-ethernet": "Wired",
+        "format-linked": "No IP",
+        "format-disabled": "Wi-Fi off",
+        "format-disconnected": "Offline",
+        "tooltip-format": "<b>{ifname}</b>  ·  {ipaddr}\n↓ {bandwidthDownBytes}   ↑ {bandwidthUpBytes}\n\nClick for network settings",
+        "tooltip-format-wifi": "<b>{essid}</b>  ·  {signalStrength}%  ·  {signaldBm} dBm\n{ifname}  ·  {ipaddr}\n↓ {bandwidthDownBytes}   ↑ {bandwidthUpBytes}\n\nClick for network settings\nRight-click for Wi-Fi sign-in",
+        "tooltip-format-disconnected": "Offline · Click to choose a network",
+        "tooltip-format-disabled": "Wi-Fi off · Click for network settings",
+        "on-click": "foot -e nmtui",
+        "on-click-right": "~/.config/hypr/wifi-login.sh",
+        "on-click-middle": "~/.config/hypr/wifi-login.sh"
     }
 }
